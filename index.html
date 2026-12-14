@@ -64,7 +64,7 @@ footer{border-top:1px solid #222a55;color:var(--dim);font-size:14px;padding:24px
 <footer><div class="wrap">2차 버전 · 2026년 12월 정리. 링크는 각 사이트로 바로 이동하며, 일부 사이트는 소리가 나거나 PC에서 더 잘 보여요.</div></footer>
 <script>
 {
-const cats={earth:['지구·우주','#5ce1e6'],sound:['소리·음악','#ff9de2'],play:['놀이·인터랙티브','#ffd66b'],know:['지식·데이터','#9be38f']};
+const cats={earth:['지구·우주','#5ce1e6'],sound:['소리·음악','#ff9de2'],play:['놀이·인터랙티브','#ffd66b'],know:['지식·데이터','#9be38f'],kr:['🇰🇷 한국','#ff8a5c']};
 const S=[
 ['earth','Windy','전 세계 바람·비·파도를 실시간 애니메이션으로','태풍이 어디서 어떻게 도는지 바람 입자가 흘러가는 모습으로 보여요. 기상 레이어를 바꿔가며 지구 날씨를 한눈에 볼 수 있어요.','https://www.windy.com'],
 ['earth','earth :: nullschool','지구 전체 바람을 실처럼 흐르는 선으로','검은 지구 위로 바람이 빛나는 실처럼 흘러가요. 지구본을 돌리고 미세먼지·해류·기온 모드로 바꿀 수 있어 환경 데이터 시각화의 교과서 같은 곳이에요.','https://earth.nullschool.net'],
@@ -109,6 +109,17 @@ const S=[
 ['know','Musicmap','대중음악 계보를 지도 한 장에','록, 힙합, 일렉트로닉 같은 장르가 어떻게 갈라지고 이어졌는지 거대한 지도에 그려져 있고, 장르마다 대표곡을 들을 수 있어요.','https://www.musicmap.info'],
 ['know','Google Earth','지구 어디든 3D로 날아가기','에펠탑 주변을 3D로 돌아보거나 내 동네를 위에서 내려다봐요. "운에 맡기기" 주사위를 누르면 랜덤 장소로 날아가요.','https://earth.google.com/web/'],
 ['know','Worldometer','세계 통계가 실시간으로 올라가는 숫자판','세계 인구, 오늘 태어난 아기 수, 오늘 쓴 에너지량 같은 숫자가 눈앞에서 계속 올라가요.','https://www.worldometers.info'],
+['kr','에어코리아','전국 미세먼지·오존을 실시간 지도로','전국 측정소에서 잰 미세먼지, 초미세먼지, 오존 농도가 색깔 지도로 나와요. 우리 동네 공기가 지금 어떤지 바로 확인할 수 있어요.','https://www.airkorea.or.kr'],
+['kr','S-Map 서울','서울 전체를 3D로 옮겨놓은 가상 도시','서울의 건물, 도로, 지형을 3D로 그대로 본뜬 디지털 트윈이에요. 남산타워 주변을 날아다니거나 일조량 분석도 해볼 수 있어요.','https://smap.seoul.go.kr'],
+['kr','브이월드','우리나라 전 국토 3D 지도','국토교통부가 만든 공간정보 지도예요. 전국 건물이 높이까지 3D로 올라와 있어서 우리 동네를 하늘에서 내려다보는 기분이에요.','https://map.vworld.kr'],
+['kr','국가교통정보센터','전국 도로 CCTV를 지도에서 실시간으로','고속도로와 국도 곳곳의 CCTV 영상을 지도에서 눌러 바로 볼 수 있어요. 명절 귀성길이나 눈 오는 날 보면 더 신기해요.','https://www.its.go.kr'],
+['kr','기상청 날씨누리','위성·레이더 영상과 지진 정보','천리안 위성이 찍은 구름 영상과 비구름 레이더를 시간 순서대로 돌려볼 수 있어요. 지진이 나면 진앙과 규모도 바로 올라와요.','https://www.weather.go.kr'],
+['kr','천문우주지식정보','해·달 뜨는 시각과 별자리 정보','한국천문연구원이 운영해요. 오늘 우리 지역의 해돋이·달돋이 시각, 이번 달 유성우나 일식 같은 천문 현상을 알려줘요.','https://astro.kasi.re.kr'],
+['kr','꼬맨틀','뜻이 가까운 정도로 비밀 단어 맞히기','아무 단어나 넣으면 비밀 단어와 의미가 얼마나 가까운지 점수로 알려줘요. 점수만 보고 범위를 좁혀가는 한국어 추리 게임이에요.','https://semantle-ko.newsjel.ly'],
+['kr','꼬들','한글 자모로 하는 단어 맞히기','자음과 모음을 하나씩 넣어 오늘의 단어를 맞히는 한글판 워들이에요. 맞은 자리, 있는 글자를 색으로 알려줘요.','https://kordle.kr'],
+['kr','엔트리','블록을 끼워 게임을 만드는 코딩 놀이터','레고처럼 블록을 끼워 맞추면 캐릭터가 움직이는 게임과 애니메이션이 만들어져요. 다른 사람이 만든 작품도 바로 해볼 수 있어요.','https://playentry.org'],
+['kr','인구로 보는 대한민국','1960년부터 2070년까지 움직이는 인구 피라미드','통계청이 만든 시각화예요. 연도를 넘기면 인구 피라미드 모양이 바뀌는데, 아래가 점점 좁아지는 모습에서 저출산이 한눈에 보여요.','https://kosis.kr/visual/populationKorea/'],
+['kr','네이버 뉴스 라이브러리','1920~1990년대 옛날 신문 넘겨보기','동아일보, 경향신문 같은 옛날 신문을 지면 그대로 볼 수 있어요. 내 생일날 신문 1면에 무슨 일이 있었는지 찾아보세요.','https://newslibrary.naver.com'],
 ['know','The True Size Of','나라를 옮겨 실제 크기 비교하기','나라 이름을 넣고 지도 위로 끌어 옮기면 위도에 맞춰 크기가 바뀌어요. 그린란드가 생각보다 작고 한국이 생각보다 크다는 걸 알게 돼요.','https://www.thetruesize.com'],
 ['know','Scale of the Universe 2','쿼크부터 우주 끝까지 확대·축소','슬라이더를 움직이면 원자, 세포, 사람, 지구, 은하가 차례로 나와요. 아주 작은 것과 아주 큰 것을 한 화면에서 비교해요.','https://htwins.net/scale2/'],
 ['know','Histography','140억 년 역사를 점 하나씩 찍은 연표','빅뱅부터 오늘까지 역사적 사건이 점 하나하나로 찍혀 있어요. 점을 누르면 그 사건 설명이 나와요.','https://histography.io'],
@@ -166,14 +177,14 @@ function size(){
   bg=Array.from({length:Math.round(W*H/2500)},(_,i)=>({x:seed(i+1)*W,y:seed(i+500)*H,r:seed(i+900)*1.2+.2,p:seed(i+1300)*6}));
   const keys=Object.keys(cats);
   pts=S.map((s,i)=>{const ci=keys.indexOf(s[0]);const a=seed(i+7)*Math.PI*2;const rr=.12+seed(i+33)*.28;
-    const cxx=W*(.18+ci*.21),cyy=H*(.28+(ci%2)*.18);
-    return{x:Math.max(20,Math.min(W-20,cxx+Math.cos(a)*rr*W*.22)),y:Math.max(20,Math.min(H*.68,cyy+Math.sin(a)*rr*H*.55)),c:cats[s[0]][1],ci,p:seed(i+77)*6}});
+    const n=keys.length,cxx=W*(.5/n+ci*(1/n)),cyy=H*(.28+(ci%2)*.18);
+    return{x:Math.max(20,Math.min(W-20,cxx+Math.cos(a)*rr*W*(.88/keys.length))),y:Math.max(20,Math.min(H*.68,cyy+Math.sin(a)*rr*H*.55)),c:cats[s[0]][1],ci,p:seed(i+77)*6}});
 }
 function draw(t){
   t=calm?0:t/1000;cx.clearRect(0,0,W,H);
   for(const s of bg){cx.globalAlpha=.35+.35*Math.sin(t*1.5+s.p);cx.fillStyle='#fff';cx.fillRect(s.x,s.y,s.r,s.r)}
   cx.globalAlpha=.18;cx.lineWidth=1;
-  for(let k=0;k<4;k++){const g=pts.filter(p=>p.ci===k);cx.strokeStyle=g[0]?g[0].c:'#fff';cx.beginPath();g.forEach((p,j)=>j?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y));cx.stroke()}
+  for(let k=0;k<Object.keys(cats).length;k++){const g=pts.filter(p=>p.ci===k);cx.strokeStyle=g[0]?g[0].c:'#fff';cx.beginPath();g.forEach((p,j)=>j?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y));cx.stroke()}
   pts.forEach((p,i)=>{
     const big=i===hov,r=(big?7:4)+Math.sin(t*2+p.p)*1.2;
     const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*5);g.addColorStop(0,p.c);g.addColorStop(1,'transparent');
