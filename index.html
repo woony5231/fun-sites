@@ -61,7 +61,7 @@ footer{border-top:1px solid #222a55;color:var(--dim);font-size:14px;padding:24px
 <p class="count" id="count"></p>
 <div class="grid" id="grid"></div>
 </main>
-<footer><div class="wrap">1차 버전 · 2026년 12월 정리. 링크는 각 사이트로 바로 이동하며, 일부 사이트는 소리가 나거나 PC에서 더 잘 보여요.</div></footer>
+<footer><div class="wrap">2차 버전 · 2026년 12월 정리. 링크는 각 사이트로 바로 이동하며, 일부 사이트는 소리가 나거나 PC에서 더 잘 보여요.</div></footer>
 <script>
 {
 const cats={earth:['지구·우주','#5ce1e6'],sound:['소리·음악','#ff9de2'],play:['놀이·인터랙티브','#ffd66b'],know:['지식·데이터','#9be38f']};
@@ -74,12 +74,22 @@ const S=[
 ['earth','Blitzortung 번개 지도','지구에 치는 번개를 실시간으로','전 세계 관측소가 잡은 번개가 지도 위에 동그라미로 번쩍여요. 뇌우가 이동하는 모습이 그대로 보여요.','https://map.blitzortung.org'],
 ['earth','Stellarium Web','브라우저 속 천체 투영관','내 위치에서 지금 보이는 별자리와 행성을 그대로 보여줘요. 시간을 앞뒤로 돌리면 하늘이 움직여요.','https://stellarium-web.org'],
 ['earth','WindowSwap','남의 집 창밖 풍경 구경하기','세계 사람들이 자기 집 창문 밖을 찍어 올린 영상이 랜덤으로 나와요. 버튼 한 번에 다른 나라 창가로 순간이동해요.','https://www.window-swap.com'],
+['earth','MarineTraffic','전 세계 배가 지금 어디 떠 있는지 실시간 지도','바다 위 수십만 척의 화물선·유조선·여객선이 화살표로 움직여요. 부산항이나 수에즈 운하를 확대하면 배가 줄 서 있는 모습이 보여요.','https://www.marinetraffic.com'],
+['earth','Where is the ISS','국제우주정거장이 지금 어디 위를 지나는지','시속 2만 8천 km로 도는 우주정거장의 현재 위치와 궤도를 지도에 보여줘요. 90분이면 지구를 한 바퀴 도는 게 눈으로 보여요.','https://wheretheiss.at'],
+['earth','Light Pollution Map','밤하늘이 얼마나 밝은지 보여주는 지도','도시 불빛 때문에 밤하늘이 밝은 곳은 빨갛게, 별이 잘 보이는 곳은 까맣게 칠해져 있어요. 별 보러 갈 곳을 찾을 때 좋아요.','https://www.lightpollutionmap.info'],
+['earth','Drive & Listen','세계 도시를 차로 달리며 현지 라디오 듣기','서울, 도쿄, 뉴욕 같은 도시를 운전하는 영상에 그 도시의 실제 라디오가 함께 나와요. 경적 소리를 켜면 진짜 여행 기분이에요.','https://drivenlisten.com'],
+['earth','Submarine Cable Map','인터넷을 잇는 바닷속 케이블 지도','우리가 쓰는 인터넷은 대부분 바다 밑 케이블로 대륙을 건너요. 한국에서 출발하는 케이블이 어디로 이어지는지 따라가 보세요.','https://www.submarinecablemap.com'],
 ['sound','Chrome Music Lab','누구나 음악을 가지고 노는 실험실','칸을 눌러 리듬을 만들고, 목소리를 무늬로 보고, 소리가 파동이 되는 모습을 봐요. 악보를 몰라도 작곡이 돼요.','https://musiclab.chromeexperiments.com'],
 ['sound','Patatap','키보드를 누르면 소리와 도형이 팡','알파벳 키마다 다른 소리와 애니메이션이 터져요. 막 두드리기만 해도 그럴듯한 공연이 돼요.','https://patatap.com'],
 ['sound','Incredibox','캐릭터에 옷을 입혀 비트박스 합창','캐릭터에게 아이템을 끌어다 놓으면 그 캐릭터가 비트, 멜로디, 코러스를 맡아 노래해요. 조합할수록 곡이 완성돼요.','https://www.incredibox.com'],
 ['sound','A Soft Murmur','빗소리·장작·파도 소리를 섞는 믹서','여러 자연 소리를 슬라이더로 섞어 나만의 집중용 배경음을 만들어요. 공부나 코딩할 때 틀어두기 좋아요.','https://asoftmurmur.com'],
 ['sound','Mikutap','화면을 두드리면 음악이 되는 놀이','아무 키나 화면 아무 데나 두드려도 박자에 맞는 소리와 화려한 도형이 나와요. 손가락 피아노 같은 느낌이에요.','https://aidn.jp/mikutap/'],
 ['sound','Typatone','글자를 치면 노래가 되는 타자기','입력한 문장이 글자마다 음으로 바뀌어 멜로디가 돼요. 내 이름이 어떤 노래가 되는지 들어보세요.','https://typatone.com'],
+['sound','Radiooooo','나라와 연도를 골라 그때 음악 듣기','지도에서 나라를 누르고 1950~2020년대 중 하나를 고르면 그 시절 그 나라 음악이 흘러나와요. 1970년대 브라질부터 들어보세요.','https://radiooooo.com'],
+['sound','Earth.fm','세계 자연의 소리를 모은 지도','숲, 바다, 사막, 정글에서 녹음한 소리가 지도 위 점으로 모여 있어요. 눈을 감고 아마존 새소리를 들어보세요.','https://earth.fm'],
+['sound','Blob Opera','젤리 가수 4명을 끌어 오페라 부르기','동글동글한 젤리 가수를 위아래로 끌면 음높이가, 앞뒤로 끌면 모음이 바뀌어요. 나머지 셋이 알아서 화음을 맞춰줘요.','https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw'],
+['sound','Pink Trombone','입과 혀를 움직여 목소리 만들기','사람 입 단면도에서 혀와 입술 위치를 마우스로 바꾸면 "아·이·우" 같은 소리가 실제로 만들어져요. 말소리 원리를 손으로 느껴요.','https://dood.al/pinktrombone/'],
+['sound','Typedrummer','글자를 치면 드럼 비트가 되는 타자기','글자마다 다른 드럼 소리가 정해져 있어서, 문장을 치면 그대로 리듬이 돼요. 띄어쓰기는 쉬는 박자예요.','https://typedrummer.com'],
 ['play','Pointer Pointer','마우스 커서를 가리키는 사진 찾기','마우스를 어디에 두든 잠시 뒤 그 지점을 손가락으로 가리키는 사람 사진이 나타나요. 원리를 알아도 신기해요.','https://pointerpointer.com'],
 ['play','Silk','대칭으로 번지는 빛의 비단 그리기','마우스로 선을 그으면 대칭으로 흐르는 빛나는 비단 무늬가 생겨요. 그림 실력과 상관없이 작품이 나와요.','https://weavesilk.com'],
 ['play','Zoomquilt','끝없이 확대되는 그림 속으로','그림 속 그림 속 그림으로 영원히 줌인되는 작품이에요. 멍하니 보고 있으면 빨려 들어가는 기분이에요.','https://zoomquilt.org'],
@@ -88,12 +98,22 @@ const S=[
 ['play','Infinite Craft','물·불·흙·바람을 섞어 세상 만들기','두 단어를 합치면 AI가 새 단어를 만들어줘요. 물+불=증기에서 시작해 공룡, 인터넷까지 갈 수 있어요.','https://neal.fun/infinite-craft/'],
 ['play','The Password Game','점점 미쳐가는 비밀번호 규칙','"숫자를 넣으세요"로 시작해 "체스 최선의 수를 적으세요"까지 가는 비밀번호 만들기 게임이에요. 보안 담당자라면 더 웃겨요.','https://neal.fun/password-game/'],
 ['play','The Useless Web','쓸데없지만 웃긴 사이트로 순간이동','버튼을 누를 때마다 세상에서 가장 쓸데없는 사이트 하나로 보내줘요. 이 페이지의 랜덤 버튼 원조 같은 곳이에요.','https://theuselessweb.com'],
+['play','This Is Sand','색 모래를 쏟아 모래 그림 쌓기','화면을 누르고 있으면 모래가 쏟아져 산처럼 쌓여요. 색을 바꿔가며 쌓으면 모래병 같은 그림이 완성돼요.','https://thisissand.com'],
+['play','Little Alchemy 2','원소를 섞어 700개 넘는 물건 만들기','물·불·흙·공기 네 가지에서 시작해 섞고 또 섞으면 생명, 인간, 인터넷까지 만들어져요. 힌트 없이 찾는 재미가 있어요.','https://littlealchemy2.com'],
+['play','WebGL Fluid Simulation','휘저으면 형광 물감이 흐르는 화면','마우스나 손가락으로 화면을 쓸면 형광 물감이 진짜 액체처럼 소용돌이쳐요. 아무 생각 없이 보기 좋은 화면이에요.','https://paveldogreat.github.io/WebGL-Fluid-Simulation/'],
+['play','Sandspiel','모래·물·불이 서로 반응하는 픽셀 놀이','모래, 물, 불, 식물, 얼음을 뿌리면 불이 식물을 태우고 물이 불을 끄는 식으로 서로 반응해요. 작은 세상 실험실이에요.','https://sandspiel.club'],
+['play','Absurd Trolley Problems','점점 황당해지는 트롤리 딜레마','레버를 당길지 말지 고르는 유명한 딜레마인데, 문제가 갈수록 엉뚱해져요. 마지막에 내 선택이 다른 사람들과 비교돼요.','https://neal.fun/absurd-trolley-problems/'],
 ['know','The Size of Space','지구에서 우주 끝까지 크기 비교','우주비행사부터 달, 태양, 은하까지 점점 커지는 천체를 하나씩 넘기며 우주 크기를 체감해요.','https://neal.fun/size-of-space/'],
 ['know','The Deep Sea','스크롤로 떠나는 심해 다이빙','스크롤을 내릴수록 바다가 깊어지고, 그 깊이에 사는 생물이 나타나요. 마리아나 해구 바닥까지 가려면 한참 내려야 해요.','https://neal.fun/deep-sea/'],
 ['know','Spend Bill Gates’ Money','억만장자 돈을 다 써보기','빌 게이츠의 재산으로 햄버거부터 항공기, 축구팀까지 사보세요. 아무리 사도 잘 줄지 않는 숫자가 신기해요.','https://neal.fun/spend/'],
 ['know','Musicmap','대중음악 계보를 지도 한 장에','록, 힙합, 일렉트로닉 같은 장르가 어떻게 갈라지고 이어졌는지 거대한 지도에 그려져 있고, 장르마다 대표곡을 들을 수 있어요.','https://www.musicmap.info'],
 ['know','Google Earth','지구 어디든 3D로 날아가기','에펠탑 주변을 3D로 돌아보거나 내 동네를 위에서 내려다봐요. "운에 맡기기" 주사위를 누르면 랜덤 장소로 날아가요.','https://earth.google.com/web/'],
-['know','Worldometer','세계 통계가 실시간으로 올라가는 숫자판','세계 인구, 오늘 태어난 아기 수, 오늘 쓴 에너지량 같은 숫자가 눈앞에서 계속 올라가요.','https://www.worldometers.info']
+['know','Worldometer','세계 통계가 실시간으로 올라가는 숫자판','세계 인구, 오늘 태어난 아기 수, 오늘 쓴 에너지량 같은 숫자가 눈앞에서 계속 올라가요.','https://www.worldometers.info'],
+['know','The True Size Of','나라를 옮겨 실제 크기 비교하기','나라 이름을 넣고 지도 위로 끌어 옮기면 위도에 맞춰 크기가 바뀌어요. 그린란드가 생각보다 작고 한국이 생각보다 크다는 걸 알게 돼요.','https://www.thetruesize.com'],
+['know','Scale of the Universe 2','쿼크부터 우주 끝까지 확대·축소','슬라이더를 움직이면 원자, 세포, 사람, 지구, 은하가 차례로 나와요. 아주 작은 것과 아주 큰 것을 한 화면에서 비교해요.','https://htwins.net/scale2/'],
+['know','Histography','140억 년 역사를 점 하나씩 찍은 연표','빅뱅부터 오늘까지 역사적 사건이 점 하나하나로 찍혀 있어요. 점을 누르면 그 사건 설명이 나와요.','https://histography.io'],
+['know','Life Stats','생일을 넣으면 나오는 내 인생 통계','태어나서 지금까지 심장이 몇 번 뛰었는지, 지구가 나를 태우고 몇 km를 달렸는지 같은 숫자를 보여줘요.','https://neal.fun/life-stats/'],
+['know','Wayback Machine','옛날 웹사이트 모습 그대로 보기','주소를 넣고 연도를 고르면 그 시절 사이트 화면이 나와요. 2005년 포털 첫 화면을 보면 웃음이 나와요.','https://web.archive.org']
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
