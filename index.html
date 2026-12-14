@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신기한 웹사이트 은하</title>
+<meta name="claude:search" content="전 세계의 재미있고 신기한 웹사이트를 한국어 설명과 링크로 모아 보여주는 큐레이션 페이지입니다. 밤하늘에 떠 있는 별 하나하나가 사이트이고, 별을 누르거나 아래 카드에서 분야별로 골라 바로 가볼 수 있습니다. 랜덤 추천 버튼으로 아무 사이트나 뽑아볼 수도 있습니다. 웹 서핑 추천 모음, 링크 모음집 같은 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1026;--bg2:#141b3d;--ink:#eef1ff;--dim:#a9b1d6;--star:#ffd66b;--teal:#5ce1e6;--hot:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:relative;height:min(62vh,560px);min-height:400px;overflow:hidden;background:radial-gradient(ellipse at 70% 30%,#243078 0%,var(--bg) 65%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.hero{position:absolute;left:0;right:0;bottom:28px;pointer-events:none}
+.hero h1{font-size:clamp(36px,6vw,56px);color:var(--star);text-shadow:0 0 24px rgba(255,214,107,.35)}
+.hero p{margin:8px 0 0;color:var(--dim);max-width:34em}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:8px;font-size:14px;font-weight:700;white-space:nowrap;transform:translate(-50%,-140%);opacity:0;transition:opacity .15s}
+.bar{position:sticky;top:0;z-index:5;background:rgba(11,16,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid #222a55}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:12px}
+.bar button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #2c3570;background:var(--bg2);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal);font-weight:700}
+.bar button:focus-visible,.card a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+#rand{margin-left:auto;background:var(--hot)!important;border-color:var(--hot)!important;color:#fff!important;font-weight:700}
+main{padding:28px 0 60px}
+.count{color:var(--dim);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid #232c5c;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 10px 30px -10px var(--c)}
+.card.flash{animation:fl 1.4s}
+@keyframes fl{0%,60%{box-shadow:0 0 0 3px var(--hot),0 0 40px var(--hot)}}
+.tag{font-size:13px;color:var(--c);font-weight:700}
+.card h2{font-size:26px}
+.one{margin:0;font-weight:700}
+.why{margin:0;color:var(--dim);font-size:15px;flex:1}
+.card a{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--c);color:var(--bg);font-weight:700;text-decoration:none}
+.url{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+footer{border-top:1px solid #222a55;color:var(--dim);font-size:14px;padding:24px 0 40px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<canvas id="sky" aria-label="사이트들이 별로 표시된 밤하늘. 별을 누르면 해당 카드로 이동합니다."></canvas>
+<div id="tip"></div>
+<div class="hero"><div class="wrap">
+<h1>신기한 웹사이트 은하</h1>
+<p>별 하나가 사이트 하나예요. 반짝이는 별을 눌러 보거나, 아래에서 분야별로 골라 떠나 보세요.</p>
+</div></div>
+</header>
+<nav class="bar" aria-label="분야"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap">
+<p class="count" id="count"></p>
+<div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap">1차 버전 · 2026년 12월 정리. 링크는 각 사이트로 바로 이동하며, 일부 사이트는 소리가 나거나 PC에서 더 잘 보여요.</div></footer>
+<script>
+{
+const cats={earth:['지구·우주','#5ce1e6'],sound:['소리·음악','#ff9de2'],play:['놀이·인터랙티브','#ffd66b'],know:['지식·데이터','#9be38f']};
+const S=[
+['earth','Windy','전 세계 바람·비·파도를 실시간 애니메이션으로','태풍이 어디서 어떻게 도는지 바람 입자가 흘러가는 모습으로 보여요. 기상 레이어를 바꿔가며 지구 날씨를 한눈에 볼 수 있어요.','https://www.windy.com'],
+['earth','earth :: nullschool','지구 전체 바람을 실처럼 흐르는 선으로','검은 지구 위로 바람이 빛나는 실처럼 흘러가요. 지구본을 돌리고 미세먼지·해류·기온 모드로 바꿀 수 있어 환경 데이터 시각화의 교과서 같은 곳이에요.','https://earth.nullschool.net'],
+['earth','Radio Garden','지구본을 돌려 세계 라디오 듣기','초록 점 하나가 라디오 방송국이에요. 지구본을 돌려 아이슬란드, 브라질, 몽골 라디오를 지금 바로 들을 수 있어요.','https://radio.garden'],
+['earth','Flightradar24','하늘에 떠 있는 비행기 실시간 추적','지금 이 순간 하늘에 떠 있는 수만 대의 비행기가 노란 비행기 아이콘으로 움직여요. 하나를 누르면 출발지·목적지·고도가 나와요.','https://www.flightradar24.com'],
+['earth','NASA Eyes','NASA가 만든 3D 태양계 탐험','탐사선 보이저가 지금 어디쯤 있는지, 소행성이 어떻게 지나가는지 실제 궤도 데이터로 3D 우주를 날아다니며 볼 수 있어요.','https://eyes.nasa.gov'],
+['earth','Blitzortung 번개 지도','지구에 치는 번개를 실시간으로','전 세계 관측소가 잡은 번개가 지도 위에 동그라미로 번쩍여요. 뇌우가 이동하는 모습이 그대로 보여요.','https://map.blitzortung.org'],
+['earth','Stellarium Web','브라우저 속 천체 투영관','내 위치에서 지금 보이는 별자리와 행성을 그대로 보여줘요. 시간을 앞뒤로 돌리면 하늘이 움직여요.','https://stellarium-web.org'],
+['earth','WindowSwap','남의 집 창밖 풍경 구경하기','세계 사람들이 자기 집 창문 밖을 찍어 올린 영상이 랜덤으로 나와요. 버튼 한 번에 다른 나라 창가로 순간이동해요.','https://www.window-swap.com'],
+['sound','Chrome Music Lab','누구나 음악을 가지고 노는 실험실','칸을 눌러 리듬을 만들고, 목소리를 무늬로 보고, 소리가 파동이 되는 모습을 봐요. 악보를 몰라도 작곡이 돼요.','https://musiclab.chromeexperiments.com'],
+['sound','Patatap','키보드를 누르면 소리와 도형이 팡','알파벳 키마다 다른 소리와 애니메이션이 터져요. 막 두드리기만 해도 그럴듯한 공연이 돼요.','https://patatap.com'],
+['sound','Incredibox','캐릭터에 옷을 입혀 비트박스 합창','캐릭터에게 아이템을 끌어다 놓으면 그 캐릭터가 비트, 멜로디, 코러스를 맡아 노래해요. 조합할수록 곡이 완성돼요.','https://www.incredibox.com'],
+['sound','A Soft Murmur','빗소리·장작·파도 소리를 섞는 믹서','여러 자연 소리를 슬라이더로 섞어 나만의 집중용 배경음을 만들어요. 공부나 코딩할 때 틀어두기 좋아요.','https://asoftmurmur.com'],
+['sound','Mikutap','화면을 두드리면 음악이 되는 놀이','아무 키나 화면 아무 데나 두드려도 박자에 맞는 소리와 화려한 도형이 나와요. 손가락 피아노 같은 느낌이에요.','https://aidn.jp/mikutap/'],
+['sound','Typatone','글자를 치면 노래가 되는 타자기','입력한 문장이 글자마다 음으로 바뀌어 멜로디가 돼요. 내 이름이 어떤 노래가 되는지 들어보세요.','https://typatone.com'],
+['play','Pointer Pointer','마우스 커서를 가리키는 사진 찾기','마우스를 어디에 두든 잠시 뒤 그 지점을 손가락으로 가리키는 사람 사진이 나타나요. 원리를 알아도 신기해요.','https://pointerpointer.com'],
+['play','Silk','대칭으로 번지는 빛의 비단 그리기','마우스로 선을 그으면 대칭으로 흐르는 빛나는 비단 무늬가 생겨요. 그림 실력과 상관없이 작품이 나와요.','https://weavesilk.com'],
+['play','Zoomquilt','끝없이 확대되는 그림 속으로','그림 속 그림 속 그림으로 영원히 줌인되는 작품이에요. 멍하니 보고 있으면 빨려 들어가는 기분이에요.','https://zoomquilt.org'],
+['play','Quick, Draw!','AI가 내 낙서를 맞히는 게임','20초 안에 제시어를 그리면 구글 AI가 실시간으로 무엇인지 추측해요. 내 그림이 AI 학습 데이터가 되기도 해요.','https://quickdraw.withgoogle.com'],
+['play','Koalas to the Max','동그라미를 쪼개 숨은 그림 찾기','큰 원에 마우스를 갖다 대면 4개로 쪼개지고, 계속 쪼개다 보면 숨은 사진이 드러나요. 묘하게 중독적이에요.','https://www.koalastothemax.com'],
+['play','Infinite Craft','물·불·흙·바람을 섞어 세상 만들기','두 단어를 합치면 AI가 새 단어를 만들어줘요. 물+불=증기에서 시작해 공룡, 인터넷까지 갈 수 있어요.','https://neal.fun/infinite-craft/'],
+['play','The Password Game','점점 미쳐가는 비밀번호 규칙','"숫자를 넣으세요"로 시작해 "체스 최선의 수를 적으세요"까지 가는 비밀번호 만들기 게임이에요. 보안 담당자라면 더 웃겨요.','https://neal.fun/password-game/'],
+['play','The Useless Web','쓸데없지만 웃긴 사이트로 순간이동','버튼을 누를 때마다 세상에서 가장 쓸데없는 사이트 하나로 보내줘요. 이 페이지의 랜덤 버튼 원조 같은 곳이에요.','https://theuselessweb.com'],
+['know','The Size of Space','지구에서 우주 끝까지 크기 비교','우주비행사부터 달, 태양, 은하까지 점점 커지는 천체를 하나씩 넘기며 우주 크기를 체감해요.','https://neal.fun/size-of-space/'],
+['know','The Deep Sea','스크롤로 떠나는 심해 다이빙','스크롤을 내릴수록 바다가 깊어지고, 그 깊이에 사는 생물이 나타나요. 마리아나 해구 바닥까지 가려면 한참 내려야 해요.','https://neal.fun/deep-sea/'],
+['know','Spend Bill Gates’ Money','억만장자 돈을 다 써보기','빌 게이츠의 재산으로 햄버거부터 항공기, 축구팀까지 사보세요. 아무리 사도 잘 줄지 않는 숫자가 신기해요.','https://neal.fun/spend/'],
+['know','Musicmap','대중음악 계보를 지도 한 장에','록, 힙합, 일렉트로닉 같은 장르가 어떻게 갈라지고 이어졌는지 거대한 지도에 그려져 있고, 장르마다 대표곡을 들을 수 있어요.','https://www.musicmap.info'],
+['know','Google Earth','지구 어디든 3D로 날아가기','에펠탑 주변을 3D로 돌아보거나 내 동네를 위에서 내려다봐요. "운에 맡기기" 주사위를 누르면 랜덤 장소로 날아가요.','https://earth.google.com/web/'],
+['know','Worldometer','세계 통계가 실시간으로 올라가는 숫자판','세계 인구, 오늘 태어난 아기 수, 오늘 쓴 에너지량 같은 숫자가 눈앞에서 계속 올라가요.','https://www.worldometers.info']
+];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur='all';
+try{const v=localStorage.getItem('funTab');if(v&&(v==='all'||cats[v]))cur=v}catch(e){}
+function tabs(){
+  const t=[['all','전체']].concat(Object.entries(cats).map(([k,v])=>[k,v[0]]));
+  $('tabs').innerHTML=t.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')+'<button id="rand">아무거나 하나 열어줘</button>';
+}
+function cards(){
+  const list=S.map((s,i)=>[s,i]).filter(([s])=>cur==='all'||s[0]===cur);
+  $('count').textContent=`${list.length}개 사이트`;
+  $('grid').innerHTML=list.map(([[c,n,o,w,u],i])=>`<article class="card" id="s${i}" style="--c:${cats[c][1]}"><span class="tag">${cats[c][0]}</span><h2>${esc(n)}</h2><p class="one">${esc(o)}</p><p class="why">${esc(w)}</p><span class="url">${esc(u.replace(/^https:\/\/(www\.)?/,''))}</span><a href="${u}" target="_blank" rel="noopener">가보기</a></article>`).join('');
+}
+function go(i){
+  if(cur!=='all'&&S[i][0]!==cur){cur='all';tabs();cards()}
+  const el=$('s'+i);if(!el)return;
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+}
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='rand'){go(Math.floor(Math.random()*S.length));return}
+  cur=b.dataset.k;try{localStorage.setItem('funTab',cur)}catch(e){}
+  tabs();cards();
+});
+tabs();cards();
+
+/* 밤하늘 */
+const cv=$('sky'),cx=cv.getContext('2d'),tip=$('tip');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,dpr,bg=[],pts=[],hov=-1;
+function seed(n){let x=Math.sin(n*99.7)*10000;return x-Math.floor(x)}
+function size(){
+  dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  bg=Array.from({length:Math.round(W*H/2500)},(_,i)=>({x:seed(i+1)*W,y:seed(i+500)*H,r:seed(i+900)*1.2+.2,p:seed(i+1300)*6}));
+  const keys=Object.keys(cats);
+  pts=S.map((s,i)=>{const ci=keys.indexOf(s[0]);const a=seed(i+7)*Math.PI*2;const rr=.12+seed(i+33)*.28;
+    const cxx=W*(.18+ci*.21),cyy=H*(.28+(ci%2)*.18);
+    return{x:Math.max(20,Math.min(W-20,cxx+Math.cos(a)*rr*W*.22)),y:Math.max(20,Math.min(H*.68,cyy+Math.sin(a)*rr*H*.55)),c:cats[s[0]][1],ci,p:seed(i+77)*6}});
+}
+function draw(t){
+  t=calm?0:t/1000;cx.clearRect(0,0,W,H);
+  for(const s of bg){cx.globalAlpha=.35+.35*Math.sin(t*1.5+s.p);cx.fillStyle='#fff';cx.fillRect(s.x,s.y,s.r,s.r)}
+  cx.globalAlpha=.18;cx.lineWidth=1;
+  for(let k=0;k<4;k++){const g=pts.filter(p=>p.ci===k);cx.strokeStyle=g[0]?g[0].c:'#fff';cx.beginPath();g.forEach((p,j)=>j?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y));cx.stroke()}
+  pts.forEach((p,i)=>{
+    const big=i===hov,r=(big?7:4)+Math.sin(t*2+p.p)*1.2;
+    const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*5);g.addColorStop(0,p.c);g.addColorStop(1,'transparent');
+    cx.globalAlpha=big?.9:.55;cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,r*5,0,7);cx.fill();
+    cx.globalAlpha=1;cx.fillStyle='#fff';cx.beginPath();cx.arc(p.x,p.y,r*.55,0,7);cx.fill();
+  });
+  cx.globalAlpha=1;
+  if(!calm)requestAnimationFrame(draw);
+}
+function hit(e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=26*26;
+  pts.forEach((p,i)=>{const q=(p.x-x)**2+(p.y-y)**2;if(q<d){d=q;best=i}});return[best,x,y]}
+cv.addEventListener('pointermove',e=>{const[i,x,y]=hit(e);hov=i;
+  if(i>=0){tip.textContent=S[i][1];tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1;cv.style.cursor='pointer'}
+  else{tip.style.opacity=0;cv.style.cursor='crosshair'}
+  if(calm)draw(0)});
+cv.addEventListener('pointerleave',()=>{hov=-1;tip.style.opacity=0});
+cv.addEventListener('click',e=>{const[i]=hit(e);if(i>=0)go(i)});
+const ro=new ResizeObserver(()=>{size();if(calm)draw(0)});ro.observe(cv);
+size();requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
