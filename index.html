@@ -39,6 +39,10 @@ main{padding:28px 0 60px}
 .why{margin:0;color:var(--dim);font-size:15px;flex:1}
 .card a{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--c);color:var(--bg);font-weight:700;text-decoration:none}
 .url{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.foot a{margin-top:0}
+.hits{font-size:14px;color:var(--star);font-weight:700}
+#hot[hidden]{display:none}
 footer{border-top:1px solid #222a55;color:var(--dim);font-size:14px;padding:24px 0 40px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -93,16 +97,18 @@ const S=[
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cur='all';
+let cur='all',cnt={},api=false,hot=false;
+try{hot=localStorage.getItem('funHot')==='1'}catch(e){}
 try{const v=localStorage.getItem('funTab');if(v&&(v==='all'||cats[v]))cur=v}catch(e){}
 function tabs(){
   const t=[['all','전체']].concat(Object.entries(cats).map(([k,v])=>[k,v[0]]));
-  $('tabs').innerHTML=t.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')+'<button id="rand">아무거나 하나 열어줘</button>';
+  $('tabs').innerHTML=t.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')+`<button id="hot" aria-pressed="${hot}"${api?'':' hidden'}>🔥 인기순</button>`+'<button id="rand">아무거나 하나 열어줘</button>';
 }
 function cards(){
   const list=S.map((s,i)=>[s,i]).filter(([s])=>cur==='all'||s[0]===cur);
-  $('count').textContent=`${list.length}개 사이트`;
-  $('grid').innerHTML=list.map(([[c,n,o,w,u],i])=>`<article class="card" id="s${i}" style="--c:${cats[c][1]}"><span class="tag">${cats[c][0]}</span><h2>${esc(n)}</h2><p class="one">${esc(o)}</p><p class="why">${esc(w)}</p><span class="url">${esc(u.replace(/^https:\/\/(www\.)?/,''))}</span><a href="${u}" target="_blank" rel="noopener">가보기</a></article>`).join('');
+  if(api&&hot)list.sort((a,b)=>(cnt[b[0][4]]||0)-(cnt[a[0][4]]||0));
+  $('count').textContent=`${list.length}개 사이트`+(api&&hot?' · 클릭 많은 순':'');
+  $('grid').innerHTML=list.map(([[c,n,o,w,u],i])=>`<article class="card" id="s${i}" style="--c:${cats[c][1]}"><span class="tag">${cats[c][0]}</span><h2>${esc(n)}</h2><p class="one">${esc(o)}</p><p class="why">${esc(w)}</p><span class="url">${esc(u.replace(/^https:\/\/(www\.)?/,''))}</span><div class="foot"><a href="${u}" target="_blank" rel="noopener">가보기</a>${api?`<span class="hits" data-u="${esc(u)}">👆 ${(cnt[u]||0).toLocaleString()}회</span>`:''}</div></article>`).join('');
 }
 function go(i){
   if(cur!=='all'&&S[i][0]!==cur){cur='all';tabs();cards()}
@@ -113,10 +119,21 @@ function go(i){
 $('tabs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='rand'){go(Math.floor(Math.random()*S.length));return}
+  if(b.id==='hot'){hot=!hot;try{localStorage.setItem('funHot',hot?'1':'0')}catch(e){}tabs();cards();return}
   cur=b.dataset.k;try{localStorage.setItem('funTab',cur)}catch(e){}
   tabs();cards();
 });
 tabs();cards();
+
+/* 클릭수: 노트20 서버(/api)가 있을 때만 켜짐 */
+fetch('api/clicks').then(r=>r.ok?r.json():Promise.reject()).then(d=>{cnt=d;api=true;tabs();cards()}).catch(()=>{});
+$('grid').addEventListener('click',e=>{
+  const a=e.target.closest('.card a');if(!a||!api)return;
+  const u=a.getAttribute('href');
+  fetch('api/click',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u}),keepalive:true})
+    .then(r=>r.ok?r.json():Promise.reject()).then(d=>{cnt[u]=d.n;
+      document.querySelectorAll('.hits').forEach(h=>{if(h.dataset.u===u)h.textContent=`👆 ${d.n.toLocaleString()}회`})}).catch(()=>{});
+});
 
 /* 밤하늘 */
 const cv=$('sky'),cx=cv.getContext('2d'),tip=$('tip');
@@ -149,7 +166,7 @@ function draw(t){
 function hit(e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=26*26;
   pts.forEach((p,i)=>{const q=(p.x-x)**2+(p.y-y)**2;if(q<d){d=q;best=i}});return[best,x,y]}
 cv.addEventListener('pointermove',e=>{const[i,x,y]=hit(e);hov=i;
-  if(i>=0){tip.textContent=S[i][1];tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1;cv.style.cursor='pointer'}
+  if(i>=0){tip.textContent=S[i][1]+(api?` · 👆 ${(cnt[S[i][4]]||0).toLocaleString()}회`:'');tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1;cv.style.cursor='pointer'}
   else{tip.style.opacity=0;cv.style.cursor='crosshair'}
   if(calm)draw(0)});
 cv.addEventListener('pointerleave',()=>{hov=-1;tip.style.opacity=0});
